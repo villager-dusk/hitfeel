@@ -23,13 +23,28 @@ textarea{width:100%;height:235px;background:#20202a;color:white;margin-top:12px}
 #time{min-width:70px;text-align:center}
 nav div,footer div{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:650px){#timeline{order:5;flex-basis:100%}nav div{width:100%}select,button{font-size:13px}}
+
+.tools{margin-top:14px;justify-content:flex-start}
+.tools button{padding:9px 12px}
+#notice{font-size:13px;color:#ceff56}
+#notice:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:480px){
+  article{padding:12px;column-gap:12px}
+  label,label output{font-size:12px;gap:2px}
+  label output{white-space:nowrap}
+  #preset{width:100%}
+  #motion{flex:1}
+  nav div{gap:4px}
+  nav div button,#motion{padding:9px 7px}
+}
 </style>
 <header><strong><b>✦</b> Hitfeel</strong><a href="https://github.com/villager-dusk/hitfeel">☆ Star on GitHub ↗</a></header>
 <h1>Make every hit <b>count.</b></h1>
 <p>Same attack. Different feedback. Tap either scene or press Space to hit.</p>
 <nav><div><button id=hit>Hit</button> <button id=play>Pause</button><button id=sound aria-pressed=false>Sound off</button><select id=motion aria-label="Attack"><option>Punch</option><option>Uppercut</option><option>Smash</option></select></div>
 <select aria-label="Preset" id=preset><option>Heavy punch</option><option>Quick jab</option><option>Supernova</option><option>Low motion</option><option disabled>Custom</option></select></nav>
-<section><figure><canvas width=480 height=240></canvas><figcaption>A / RAW</figcaption></figure>
+<section><figure><canvas width=480 height=240></canvas><figcaption id=caption>A / RAW</figcaption></figure>
 <figure><canvas width=480 height=240></canvas><figcaption><b>B / TUNED</b></figcaption></figure></section>
 <nav class=transport>
 <select id=speed aria-label="Speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option><option value=".1">0.1×</option></select>
@@ -38,10 +53,18 @@ nav div,footer div{display:flex;gap:6px;flex-wrap:wrap}
 <button id=next aria-label="Next frame">+1f</button>
 <input id=timeline aria-label="Time from contact" type=range min=-220 max=1330 value=-220>
 <output id=time></output></nav>
+<nav class=tools aria-label="Comparison tools">
+<button id=pin>Pin B as A</button><button id=reset hidden>Reset A</button>
+<button id=target>Add sprite</button><button id=clearSprite hidden>Remove sprite</button>
+<button id=load>Load JSON</button><button id=png>Save frame</button>
+<input hidden type=file id=imageFile accept="image/png,image/webp,image/jpeg">
+<input hidden type=file id=jsonFile accept=".json">
+<span id=notice role=status></span></nav>
 <article></article>
 <footer><button id=share>Copy preset link</button><div><button id=json>Save JSON</button> <select id=lang aria-label="Export language"><option>JavaScript</option><option>Unity C#</option><option>Godot 4</option></select><button id=code>Copy code</button></div></footer>
 <textarea hidden readonly aria-label="Manual copy"></textarea>
 <script src="feel.js"></script>
 <script src="export.js"></script>
-<script src="lab.js"></script>
+<script src="lab.js?v=3"></script>
+<script src="studio.js?v=3"></script>
 </html>

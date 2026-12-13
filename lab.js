@@ -40,14 +40,30 @@ function apply(v,index){
   sliders.forEach((s,i)=>{s.value=v[i];s.oninput()})
   el('preset').selectedIndex=index
 }
+const valid=v=>Array.isArray(v)&&v.length===8&&v.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=specs[i][1])
+let baseline=null,portrait=null
 function loadPreset(){
-  const values=location.hash.slice(1).split(',').map(Number)
+  const [tuned,pinned,extra]=location.hash.slice(1).split('~')
+  const numbers=str=>str.split(',').map(n=>/^\d+$/.test(n)?Number(n):NaN)
+  const values=numbers(tuned)
   const motion=values.length===9?values.pop():0
   if(values.length===6)values.push(0,0)
-  if(values.length===8 && values.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=specs[i][1])){
+  const a=pinned===undefined?null:numbers(pinned)
+  if(valid(values)&&[0,1,2].includes(motion)&&(!a||valid(a))&&extra===undefined){
     apply(values,presets.length)
-    el('motion').selectedIndex=[0,1,2].includes(motion)?motion:0
-  }else apply(presets[reduced?3:0],reduced?3:0)
+    el('motion').selectedIndex=motion
+    setBaseline(a)
+  }else{
+    el('motion').selectedIndex=0
+    apply(presets[reduced?3:0],reduced?3:0)
+    setBaseline(null)
+    if(tuned)el('notice').textContent='Invalid link. Default preset loaded.'
+  }
+}
+function setBaseline(v){
+  baseline=v
+  el('caption').textContent=v?'A / PINNED':'A / RAW'
+  el('reset').hidden=!v
 }
 loadPreset()
 window.onhashchange=loadPreset
@@ -73,7 +89,10 @@ function draw(c,ms,v){
   c.save()
   c.translate(298+fx.offset,188)
   c.scale(fx.scaleX,fx.scaleY)
-  sprite(['00000111111100000','00011333333311000','00134444333333100','01344333333333310','01333333333333310','13333313333133331','13333313333133331','13322333333332231','13333331111333331','12333333333333321','01222222222222210','00111111111111100'],-51,-72,
+  if(portrait){
+    c.imageSmoothingEnabled=false
+    c.drawImage(fx.bright?portrait.white:portrait.normal,-51,-72)
+  }else sprite(['00000111111100000','00011333333311000','00134444333333100','01344333333333310','01333333333333310','13333313333133331','13333313333133331','13322333333332231','13333331111333331','12333333333333321','01222222222222210','00111111111111100'],-51,-72,
     fx.bright?['','#fff','#fff','#fff','#fff']:['','#10122b','#28b597','#81f5ae','#e4ffe2'])
   c.restore()
   const angle=[0,-.51,.56][el('motion').selectedIndex]
@@ -110,7 +129,7 @@ function draw(c,ms,v){
   c.restore()
 }
 function render(ms){
-  draw(scenes[0],ms,[0,0,0,0,0,0])
+  draw(scenes[0],ms,baseline||[0,0,0,0,0,0,0,0])
   draw(scenes[1],ms,settings())
 }
 let loop=!reduced,once=false,held=-220,last=performance.now(),audio
@@ -170,7 +189,7 @@ el('motion').onchange=display
 window.addEventListener('hashchange',display)
 display()
 requestAnimationFrame(frame)
-el('preset').onchange=e=>{const i=e.target.selectedIndex;apply(presets[i],i);punch()}
+el('preset').onchange=e=>{const i=e.target.selectedIndex;apply(presets[i],i);display()}
 el('hit').onclick=punch
 scenes.forEach(c=>c.canvas.onclick=punch)
 window.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();punch()}}
@@ -188,10 +207,10 @@ async function copy(id,str){
     setTimeout(()=>b.textContent=b.dataset.original,1300)
   }catch{box.hidden=false;box.value=str;box.select()}
 }
-el('share').onclick=()=>copy('share',location.href.split('#')[0]+'#'+[...settings(),el('motion').selectedIndex])
+el('share').onclick=()=>copy('share',location.href.split('#')[0]+'#'+[...settings(),el('motion').selectedIndex]+(baseline?'~'+baseline:''))
 el('code').onclick=()=>copy('code',exportHit(settings(),el('lang').selectedIndex))
 el('json').onclick=()=>{
   const a=document.createElement('a')
-  a.href='data:application/json,'+encodeURIComponent(JSON.stringify({attack:el("motion").value,...Object.fromEntries(specs.map(([name],i)=>[name,settings()[i]]))},null,2))
+  a.href='data:application/json,'+encodeURIComponent(JSON.stringify({attack:el("motion").value,...(baseline?{baseline}:{}),...Object.fromEntries(specs.map(([name],i)=>[name,settings()[i]]))},null,2))
   a.download='hitfeel.json';a.click()
 }

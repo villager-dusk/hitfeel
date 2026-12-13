@@ -14,6 +14,14 @@
 
 Motion and brief flashes are enabled by default. Reduced-motion browsers start paused with the low-motion preset unless a shared preset is supplied.
 
+## Compare two builds
+
+[Open Heavy punch vs Supernova](https://villager-dusk.github.io/hitfeel/#155,17,92,39,92,54,170,95,0~92,10,48,28,62,34,124,56). Press Contact, then step forward four frames. To try your own pair, tune B and choose Pin B as A. Change B while A keeps its settings. Reset A restores raw playback.
+
+- Copy preset link and Save JSON preserve both sets and the shared attack. Load JSON also accepts older six-slider files. Code export uses B.
+- Add sprite loads a single PNG, JPEG or WebP up to 8 MiB into both scenes locally. Trim transparent margins first. Images are excluded from URLs and JSON.
+- Save frame downloads a 1968 × 650 PNG of both scenes including the local sprite. Pause first to capture a specific instant.
+
 ## Inspect the impact
 
 Pick Punch, Uppercut or Smash and one of 32 presets. Contact freezes the impact. Step by 1/60 s or scrub the timeline. Playback ranges from 0.1× to 1×. Sound is opt-in. Shockwave sets ring radius in pixels and Afterimage sets trail strength. Links preserve the attack and sliders. Older six-value links disable both new effects.

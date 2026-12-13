@@ -1,0 +1,24 @@
+# Hitfeel 游戏打击感实验室
+
+[直接体验](https://villager-dusk.github.io/hitfeel/) · [重击预设](https://villager-dusk.github.io/hitfeel/#92,10,48,28,62,34) · [English](README.md)
+
+![同一次出拳的原始版和调校版](demo.gif)
+
+按空格或点画面出拳。A 保留原始动作，B 显示调参结果。点 Pause 暂停循环后，可单次重放。默认有震屏和短暂闪光，对动态效果敏感时可选择 Low motion。
+
+| 参数 | 作用 |
+| --- | --- |
+| Hitstop | 命中后动作停顿的毫秒数 |
+| Camera shake | 镜头震动幅度，单位为像素 |
+| Sparks | 火花数量 |
+| Squash | 目标横向压缩百分比 |
+| Flash | 目标变白的毫秒数 |
+| Recoil | 目标视觉后移的像素数 |
+
+先把 Hitstop 从 92 调到 0，观察拳套收回的时机。再关闭震屏和闪白，单看形变带来的差异。
+
+在官网点 Copy preset link 分享参数。Save JSON 保存数值。Copy JavaScript 复制独立函数，逐帧传入命中后经过的毫秒数即可获取镜头偏移、局部动画时间、形变和粒子等数据。[接入示例](README.md#use-it-in-your-game)使用 Canvas，精灵和绘制逻辑由自己的项目提供。
+
+下载仓库后双击 index.html 即可离线使用。欢迎[提交预设](https://github.com/villager-dusk/hitfeel/issues/new)，附上名称、参数链接和希望表现的手感。
+
+MIT 许可。

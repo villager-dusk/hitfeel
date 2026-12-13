@@ -1,6 +1,6 @@
 # Hitfeel ✦
 
-**How much does 92 ms of hitstop change a punch?** Compare the same animation side by side, tune six controls and take the math into your game.
+**How much does 92 ms of hitstop change a punch?** Compare the same animation side by side, tune eight controls and take the math into your game.
 
 [**Play in your browser →**](https://villager-dusk.github.io/hitfeel/) · [Try Supernova](https://villager-dusk.github.io/hitfeel/#155,17,92,39,92,54) · [中文说明](README.zh-CN.md)
 
@@ -14,9 +14,19 @@
 
 Motion and brief flashes are enabled by default. Reduced-motion browsers start paused with the low-motion preset unless a shared preset is supplied.
 
+## Inspect the impact
+
+Pick Punch, Uppercut or Smash and one of 32 presets. Contact freezes the impact. Step by 1/60 s or scrub the timeline. Playback ranges from 0.1× to 1×. Sound is opt-in. Shockwave sets ring radius in pixels and Afterimage sets trail strength. Links preserve the attack and sliders. Older six-value links disable both new effects.
+
+## Engine exports
+
+- Unity C# — save as Hitfeel.cs and call `Hitfeel.Sample(ms)`. Loop over indices below the returned sparks count using `Hitfeel.Spark(i, ms)`. Convert pixels to world units and invert Y for Y-up scenes. Tested in .NET, not inside Unity.
+- Godot 4 — save as Hitfeel.gd and call `preload("res://Hitfeel.gd").sample_hit(ms)`. The dictionary includes a sparks array. Tested in Godot 4.3.
+- All exports sample feedback only. Use radius and opacity to draw the ring, and trail as the strength for previous poses. Supply your own animation, rendering and audio.
+
 ## Use it in your game
 
-Copy JavaScript gives you a standalone sampler. Paste it above this example in your render function's script. Call drawImpact every frame with the contact timestamp from performance.now().
+Select JavaScript and choose Copy code. This gives you a standalone sampler. Paste it above this example in your render function's script. Call drawImpact every frame with the contact timestamp from performance.now().
 
 ~~~js
 function drawImpact(ctx, contactTime, drawTarget) {
@@ -34,7 +44,7 @@ Use f.elapsed for the local animation clock, f.frozen for the hold and f.sparks 
 
 ## Run offline
 
-Download the repository and open index.html. No install, build, account or API key. Use the hosted version for public links. JSON stores the six slider values for your own tools.
+Download the repository and open index.html. No install, build, account or API key. Use the hosted version for public links. JSON stores the eight slider values and attack name for your own tools.
 
 ## Contribute
 

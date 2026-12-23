@@ -58,4 +58,11 @@ Download the repository and open index.html. No install, build, account or API k
 
 [Share a preset](https://github.com/villager-dusk/hitfeel/issues/new) with a link, a name and what the hit should feel like. Engine integrations with runnable examples are welcome.
 
-MIT · Original canvas sprites
+For a timing bug, share the preset JSON, browser, attack and frame where the two previews diverge. For export changes, compare the same elapsed time in the browser and target engine, including the start and end of hitstop.
+
+## Implementation history
+
+- [2026-12-13 · c72bcea](https://github.com/villager-dusk/hitfeel/commit/c72bceac0eeaa912348e9779c05f13b997d3b399) · [Animation sampling](feel.js) controls the local clock.
+- [Engine samplers](https://github.com/villager-dusk/hitfeel/commit/c72bceac0eeaa912348e9779c05f13b997d3b399) and [pinned comparisons](https://github.com/villager-dusk/hitfeel/commit/34c286092b781e9c56e69377400652fb64bed2c8) let you compare the same attack across settings.
+
+[MIT](LICENSE) · Original canvas sprites
